@@ -3,7 +3,18 @@ on:
   pull_request:
     types:
       - opened
-  workflow_dispatch:    
+    branches:
+      - master
+      - 'dev-*'
+      - fleat/**  
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - 'dev-*'
+      - 'fleat/**'  
+    paths-ignore:
+      - '.github/workflows/*'    
 jobs:
   deploy:
     runs-on: ubuntu-latest
